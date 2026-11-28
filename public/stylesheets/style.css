@@ -131,3 +131,39 @@ body {
     text-align: center;
   }
 }
+/*   LOGO & ONLINE ORDERING BUTTONS  */
+
+/* Align SVG icon beside brand name */
+.brand-link {
+  flex: 1 1 260px;
+  text-decoration: none;
+  color: var(--saffron);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Styled pill/box buttons for delivery partners */
+.btn-order {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid var(--saffron);
+  border-radius: 4px;
+  color: var(--seasalt);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-order:hover,
+.btn-order:focus {
+  background-color: var(--saffron);
+  color: var(--black);
+  border-bottom-color: var(--saffron);
+}

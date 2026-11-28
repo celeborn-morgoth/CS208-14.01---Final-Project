@@ -1,7 +1,64 @@
 doctype html
-html
+html(lang='en')
   head
-    title= title
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    //- Dynamic page title with fallback
+    title= title ? `${title} | Downtown Donuts` : 'Downtown Donuts'
+    
+    //- Google Fonts required by Brand Guidelines (Italianno & Montserrat)
+    link(rel='preconnect', href='https://googleapis.com')
+    link(rel='preconnect', href='https://gstatic.com', crossorigin)
+    link(href='https://googleapis.com/css2?family=Italianno&family=Montserrat:ital,wght@0,400;1,400&display=swap', rel='stylesheet')
+    
+    //-  Project stylesheet
     link(rel='stylesheet', href='/stylesheets/style.css')
+
   body
-    block content
+    //- Global site header with brand SVG logo & main navigation
+    header.site-header
+      .container.header-inner
+        a.brand-link(href='/', aria-label='Downtown Donuts Home')
+          //- Custom half-donut SVG logo (Saffron #F7C64A on Dark Green #10291D)
+          svg.brand-logo(width='64', height='36', viewBox='0 0 120 65', fill='none', xmlns='http://w3.org', role='img', aria-labelledby='logoTitle')
+            title#logoTitle Downtown Donuts Logo
+            //- Outer and inner donut arcs
+            path(d='M10 60 A50 50 0 0 1 110 60', stroke='#F7C64A', stroke-width='4', stroke-linecap='round')
+            path(d='M42 60 A18 18 0 0 1 78 60', stroke='#F7C64A', stroke-width='4', stroke-linecap='round')
+            //- Donut sprinkles
+            line(x1='28', y1='42', x2='34', y2='48', stroke='#F7C64A', stroke-width='3', stroke-linecap='round')
+            line(x1='45', y1='25', x2='52', y2='29', stroke='#F7C64A', stroke-width='3', stroke-linecap='round')
+            line(x1='68', y1='22', x2='65', y2='30', stroke='#F7C64A', stroke-width='3', stroke-linecap='round')
+            line(x1='86', y1='34', x2='92', y2='40', stroke='#F7C64A', stroke-width='3', stroke-linecap='round')
+            line(x1='58', y1='36', x2='64', y2='36', stroke='#F7C64A', stroke-width='3', stroke-linecap='round')
+          div.brand-text
+            span.brand-script Downtown Donuts
+            span.brand-sub Since 1992
+        
+        //- Accessible primary navigation landmark
+        nav(aria-label='Main Navigation')
+          ul.nav-list
+            li: a(href='/') Home
+            li: a(href='/menu') Menu
+            li: a(href='/about') About Us
+            li: a(href='/comments') Comments
+
+    //- Dynamic page content injected here by child views (index, menu, about, comments)
+    main#main-content
+      block content
+
+    //- Global site footer with hours, contact info & online ordering links
+    footer.site-footer
+      .container.footer-grid
+        div
+          h2.brand-script.footer-title Downtown Donuts
+          p 123 Main Street, Downtown | (555) 867-5309
+          p Mon–Fri 6AM–6PM | Sat–Sun 7AM–4PM
+        
+        div
+          h3 Order Online
+          ul.order-links
+            li: a.btn-order(href='https://ubereats.com', target='_blank', rel='noopener noreferrer') UberEats
+            li: a.btn-order(href='https://doordash.com', target='_blank', rel='noopener noreferrer') DoorDash
+            li: a.btn-order(href='https://grubhub.com', target='_blank', rel='noopener noreferrer') GrubHub
+
