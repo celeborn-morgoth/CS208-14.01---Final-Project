@@ -1,51 +1,124 @@
-//- Base layout extended by all pages
-doctype html
-html(lang='en')
-  head
-    meta(charset='UTF-8')
-    meta(name='viewport', content='width=device-width, initial-scale=1.0')
-    //- Dynamic page title fallback
-    title= title ? `${title} | Downtown Donuts` : 'Downtown Donuts'
-    
-    //- Google Fonts: Italianno (brand title) and Montserrat (headings & body)
-    link(rel='preconnect', href='https://googleapis.com')
-    link(rel='preconnect', href='https://gstatic.com', crossorigin)
-    link(href='https://googleapis.com/css2?family=Italianno&family=Montserrat:ital,wght@0,400;1,400&display=swap', rel='stylesheet')
-    
-    //- Making sure site uses stylesheet
-    link(rel='stylesheet', href='/stylesheets/style.css')
+//- =========================================================
+//- Fixed: Extends layout.pug instead of duplicating HTML wrapper adds Hero banner, daily store hours, and featured items
+//- =========================================================
+extends layout
 
-  body
-    //- Top Site Header with brand title and main navigation
-    header.site-header
-      .container.header-inner
-        a.brand-link(href='/')
-          span.brand-script Downtown Donuts
-          span.brand-sub Since 1992
-        
-        //- Accessible navigation landmark
-        nav(aria-label='Main Navigation')
-          ul.nav-list
-            li: a(href='/') Home
-            li: a(href='/menu') Menu
-            li: a(href='/about') About Us
-            li: a(href='/comments') Comments
+block content
+  //- Hero Section on Dark Green background (#10291D)
+  section.hero
+    .container.hero-inner
+      p.hero-eyebrow Family-Owned &bull; Serving Downtown Since 1992
+      h1.brand-script.hero-title Downtown Donuts
+      p.hero-tagline Handcrafted fresh every morning alongside locally roasted coffee.
+      .hero-actions
+        a.btn-primary(href='/menu') Explore Our Menu
+        a.btn-secondary(href='/about') Our Story
 
-    //- Main content area filled by child templates (index, menu, about, comments)
-    main#main-content
-      block content
+  //- Store hours, location & delivery info strip
+  section.info-strip
+    .container.info-grid
+      article.info-card
+        h2 Open Daily
+        p Mon–Fri: 6:00 AM – 6:00 PM
+        p Sat–Sun: 7:00 AM – 4:00 PM
+      article.info-card
+        h2 Visit Us
+        p 123 Main Street, Downtown
+        p Call: (555) 867-5309
+      article.info-card
+        h2 Delivery &amp; Pickup
+        p Order fresh donuts straight to your door via UberEats, DoorDash, or GrubHub.
 
-    //- Global footer with store hours, address, and online ordering links
-    footer.site-footer
-      .container.footer-grid
-        div
-          h2.brand-script.footer-title Downtown Donuts
-          p 123 Main Street, Downtown | (555) 867-5309
-          p Mon–Fri 6AM–6PM | Sat–Sun 7AM–4PM
-        
-        div
-          h3 Order Online
-          ul.order-links
-            li: a(href='https://ubereats.com', target='_blank', rel='noopener noreferrer') UberEats
-            li: a(href='https://doordash.com', target='_blank', rel='noopener noreferrer') DoorDash
-            li: a(href='https://grubhub.com', target='_blank', rel='noopener noreferrer') GrubHub
+  //- Featured morning favorites section
+  section.featured-section
+    .container
+      h2.section-heading Morning Favorites
+      .divider-line
+      .card-grid
+        article.feature-card
+          h3 Classic Glazed
+          p.price $2.50
+          p Our legendary original – light, fluffy, and perfectly glazed.
+        article.feature-card
+          h3 Maple Bacon Bar
+          p.price $3.75
+          p Rich maple glaze topped with crispy applewood bacon.
+        article.feature-card
+          h3 Locally Roasted Drip Coffee
+          p.price Starting at $2.25
+          p Freshly brewed house blend or single origin coffee.
+      .center-cta
+        a.btn-dark(href='/menu') View Full Menu
+
+var express = require('express');
+var router = express.Router();
+
+/* GET Landing Page (replaces old TODO home query) */
+router.get('/', function(req, res) {
+  res.render('index', { title: 'Home' });
+});
+
+/* GET Menu Page */
+router.get('/menu', function(req, res) {
+  res.render('menu', { title: 'Menu' });
+});
+
+/* GET About Us Page */
+router.get('/about', function(req, res) {
+  res.render('about', { title: 'About Us' });
+});
+
+/* Temporary placeholder for Customer Comments Page (will connect to req.db in Day 3) */
+router.get('/comments', function(req, res) {
+  res.render('comments', { title: 'Customer Comments', comments: [] });
+});
+
+module.exports = router;
+extends layout
+
+block content
+  //- Hero Section on Dark Green background with Saffron dividing accent
+  section.hero
+    .container.hero-inner
+      p.hero-eyebrow Family-Owned &bull; Serving Downtown Since 1992
+      h1.brand-script.hero-title Downtown Donuts
+      p.hero-tagline Handcrafted fresh every morning alongside locally roasted coffee.
+      .hero-actions
+        a.btn-primary(href='/menu') Explore Our Menu
+        a.btn-secondary(href='/about') Our Story
+
+  //- Store Hours & Quick Info Strip
+  section.info-strip
+    .container.info-grid
+      article.info-card
+        h2 Open Daily
+        p Mon–Fri: 6:00 AM – 6:00 PM
+        p Sat–Sun: 7:00 AM – 4:00 PM
+      article.info-card
+        h2 Visit Us
+        p 123 Main Street, Downtown
+        p Call: (555) 867-5309
+      article.info-card
+        h2 Delivery &amp; Pickup
+        p Order fresh donuts straight to your door via UberEats, DoorDash, or GrubHub.
+
+  //- Featured Favorites Preview
+  section.featured-section
+    .container
+      h2.section-heading Morning Favorites
+      .divider-line
+      .card-grid
+        article.feature-card
+          h3 Classic Glazed
+          p.price $2.50
+          p Our legendary original – light, fluffy, and perfectly glazed.
+        article.feature-card
+          h3 Maple Bacon Bar
+          p.price $3.75
+          p Rich maple glaze topped with crispy applewood bacon.
+        article.feature-card
+          h3 Locally Roasted Drip Coffee
+          p.price Starting at $2.25
+          p Freshly brewed house blend or single origin coffee.
+      .center-cta
+        a.btn-dark(href='/menu') View Full Menu

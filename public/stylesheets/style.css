@@ -167,3 +167,121 @@ body {
   color: var(--black);
   border-bottom-color: var(--saffron);
 }
+/*    LANDING PAGE STYLES  */
+
+.hero {
+  background-color: var(--dark-green);
+  color: var(--seasalt);
+  text-align: center;
+  padding: 4.5rem 1.25rem;
+}
+
+.hero-eyebrow {
+  color: var(--saffron);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Italianno used properly for company title heading */
+.hero-title {
+  font-size: 4rem;
+  color: var(--seasalt);
+  margin-bottom: 0.75rem;
+}
+
+.hero-tagline {
+  max-width: 540px;
+  margin: 0 auto 2rem;
+  font-size: 1.1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Reusable Buttons */
+.btn-primary,
+.btn-secondary,
+.btn-dark {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--saffron);
+  color: var(--black);
+}
+
+.btn-secondary {
+  border: 1.5px solid var(--seasalt);
+  color: var(--seasalt);
+}
+
+.btn-dark {
+  background-color: var(--dark-green);
+  color: var(--seasalt);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-dark:hover {
+  opacity: 0.88;
+}
+
+/* Info Strip & Feature Cards */
+.info-strip {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--cool-gray);
+}
+
+.info-grid,
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.info-card,
+.feature-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E2E2;
+  border-top: 3px solid var(--saffron);
+  padding: 1.5rem;
+  border-radius: 4px;
+}
+
+.featured-section {
+  padding: 3.5rem 0;
+}
+
+.section-heading {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.divider-line {
+  width: 80px;
+  height: 2px;
+  background-color: var(--saffron);
+  margin: 0.75rem auto 2rem;
+}
+
+.price {
+  color: var(--dark-green);
+  margin: 0.25rem 0 0.5rem;
+}
+
+.center-cta {
+  text-align: center;
+  margin-top: 2rem;
+}
