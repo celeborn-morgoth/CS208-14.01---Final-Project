@@ -1,0 +1,78 @@
+//- =========================================================
+//- MENU PAGE TEMPLATE (views/menu.pug)
+//- Commit 6: Page banner, Signature Donuts grid, and Donut Holes
+//- =========================================================
+extends layout
+
+block content
+  //- Top Page Header Banner
+  section.page-banner
+    .container
+      h1 Our Menu
+      p Handcrafted fresh every morning &bull; Locally roasted coffee
+
+  .container.menu-container
+    //- Signature Donuts Section (All 10 donuts from Brand Menu PDF)
+    section.menu-section(aria-labelledby='donuts-heading')
+      h2#donuts-heading.menu-category-title Signature Donuts
+      .divider-line-left
+      .menu-grid
+        article.menu-item
+          .menu-item-header
+            h3 Classic Glazed
+            span.menu-price $2.50
+          p.menu-desc Our legendary original – light, fluffy, and perfectly glazed
+        article.menu-item
+          .menu-item-header
+            h3 Maple Bacon Bar
+            span.menu-price $3.75
+          p.menu-desc Rich maple glaze topped with crispy applewood bacon
+        article.menu-item
+          .menu-item-header
+            h3 Boston Cream
+            span.menu-price $3.50
+          p.menu-desc Bavarian cream filling, dark chocolate ganache topping
+        article.menu-item
+          .menu-item-header
+            h3 Blueberry Cake
+            span.menu-price $3.25
+          p.menu-desc Dense cake donut bursting with fresh blueberries
+        article.menu-item
+          .menu-item-header
+            h3 Cinnamon Sugar Twist
+            span.menu-price $2.75
+          p.menu-desc Hand-twisted and tossed in cinnamon sugar
+        article.menu-item
+          .menu-item-header
+            h3 Strawberry Frosted
+            span.menu-price $3.00
+          p.menu-desc Vanilla donut with strawberry glaze and rainbow sprinkles
+        article.menu-item
+          .menu-item-header
+            h3 Chocolate Old Fashioned
+            span.menu-price $3.25
+          p.menu-desc Sour cream donut with rich chocolate glaze
+        article.menu-item
+          .menu-item-header
+            h3 Lemon Poppy Seed
+            span.menu-price $3.50
+          p.menu-desc Bright lemon glaze with poppy seed crunch
+        article.menu-item
+          .menu-item-header
+            h3 Dulce de Leche
+            span.menu-price $3.75
+          p.menu-desc Caramel cream filled, drizzled with dulce de leche
+        article.menu-item
+          .menu-item-header
+            h3 PB &amp; J
+            span.menu-price $3.75
+          p.menu-desc Peanut butter glaze with raspberry jam filling
+
+      //- Donut Holes Callout Box
+      .callout-box
+        .callout-header
+          h3 Donut Holes
+          span.menu-price Half Dozen $4.50 &nbsp;|&nbsp; Dozen $7.99
+        p Glazed, Chocolate, or Cinnamon Sugar — Mix and match flavors!
+
+

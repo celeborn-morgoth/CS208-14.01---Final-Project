@@ -1,5 +1,6 @@
 //- =========================================================
-//- Fixed: Extends layout.pug instead of duplicating HTML wrapper adds Hero banner, daily store hours, and featured items
+//- LANDING PAGE TEMPLATE (views/index.pug)
+//- Fixed: Removed accidental Express router JS and duplicate Pug block
 //- =========================================================
 extends layout
 
@@ -30,79 +31,6 @@ block content
         p Order fresh donuts straight to your door via UberEats, DoorDash, or GrubHub.
 
   //- Featured morning favorites section
-  section.featured-section
-    .container
-      h2.section-heading Morning Favorites
-      .divider-line
-      .card-grid
-        article.feature-card
-          h3 Classic Glazed
-          p.price $2.50
-          p Our legendary original – light, fluffy, and perfectly glazed.
-        article.feature-card
-          h3 Maple Bacon Bar
-          p.price $3.75
-          p Rich maple glaze topped with crispy applewood bacon.
-        article.feature-card
-          h3 Locally Roasted Drip Coffee
-          p.price Starting at $2.25
-          p Freshly brewed house blend or single origin coffee.
-      .center-cta
-        a.btn-dark(href='/menu') View Full Menu
-
-var express = require('express');
-var router = express.Router();
-
-/* GET Landing Page (replaces old TODO home query) */
-router.get('/', function(req, res) {
-  res.render('index', { title: 'Home' });
-});
-
-/* GET Menu Page */
-router.get('/menu', function(req, res) {
-  res.render('menu', { title: 'Menu' });
-});
-
-/* GET About Us Page */
-router.get('/about', function(req, res) {
-  res.render('about', { title: 'About Us' });
-});
-
-/* Temporary placeholder for Customer Comments Page (will connect to req.db in Day 3) */
-router.get('/comments', function(req, res) {
-  res.render('comments', { title: 'Customer Comments', comments: [] });
-});
-
-module.exports = router;
-extends layout
-
-block content
-  //- Hero Section on Dark Green background with Saffron dividing accent
-  section.hero
-    .container.hero-inner
-      p.hero-eyebrow Family-Owned &bull; Serving Downtown Since 1992
-      h1.brand-script.hero-title Downtown Donuts
-      p.hero-tagline Handcrafted fresh every morning alongside locally roasted coffee.
-      .hero-actions
-        a.btn-primary(href='/menu') Explore Our Menu
-        a.btn-secondary(href='/about') Our Story
-
-  //- Store Hours & Quick Info Strip
-  section.info-strip
-    .container.info-grid
-      article.info-card
-        h2 Open Daily
-        p Mon–Fri: 6:00 AM – 6:00 PM
-        p Sat–Sun: 7:00 AM – 4:00 PM
-      article.info-card
-        h2 Visit Us
-        p 123 Main Street, Downtown
-        p Call: (555) 867-5309
-      article.info-card
-        h2 Delivery &amp; Pickup
-        p Order fresh donuts straight to your door via UberEats, DoorDash, or GrubHub.
-
-  //- Featured Favorites Preview
   section.featured-section
     .container
       h2.section-heading Morning Favorites

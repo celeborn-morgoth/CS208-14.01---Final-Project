@@ -285,3 +285,86 @@ body {
   text-align: center;
   margin-top: 2rem;
 }
+/*  MENU PAGE STYLES */
+
+.page-banner {
+  background-color: var(--dark-green);
+  color: var(--seasalt);
+  padding: 2.5rem 0;
+  text-align: center;
+}
+
+.page-banner h1 {
+  font-weight: 400;
+  font-size: 2.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.menu-container {
+  padding: 3rem 1.25rem;
+}
+
+.menu-section {
+  margin-bottom: 3.5rem;
+}
+
+.menu-category-title {
+  font-weight: 400;
+  font-size: 1.65rem;
+  color: var(--dark-green);
+}
+
+.divider-line-left {
+  width: 60px;
+  height: 2px;
+  background-color: var(--saffron);
+  margin: 0.5rem 0 1.5rem;
+}
+
+/* Intrinsic responsive grid for donut cards */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.menu-item {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E2E2;
+  padding: 1.25rem;
+  border-radius: 4px;
+}
+
+.menu-item-header,
+.callout-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.menu-item-header h3,
+.callout-header h3 {
+  font-weight: 400;
+  font-size: 1.15rem;
+}
+
+.menu-price {
+  color: var(--dark-green);
+  white-space: nowrap;
+}
+
+.menu-desc {
+  font-size: 0.92rem;
+  color: #333333;
+}
+
+/* Highlighted callout box for Donut Holes & Add-ons */
+.callout-box {
+  margin-top: 1.5rem;
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--saffron);
+  padding: 1.25rem 1.5rem;
+  border-radius: 4px;
+}
