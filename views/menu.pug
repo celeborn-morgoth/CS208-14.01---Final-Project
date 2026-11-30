@@ -1,6 +1,5 @@
 //- =========================================================
 //- MENU PAGE TEMPLATE (views/menu.pug)
-//- Commit 6: Page banner, Signature Donuts grid, and Donut Holes
 //- =========================================================
 extends layout
 
@@ -12,7 +11,7 @@ block content
       p Handcrafted fresh every morning &bull; Locally roasted coffee
 
   .container.menu-container
-    //- Signature Donuts Section (All 10 donuts from Brand Menu PDF)
+    //- Signature donuts section (All 10 donuts from Brand Menu PDF)
     section.menu-section(aria-labelledby='donuts-heading')
       h2#donuts-heading.menu-category-title Signature Donuts
       .divider-line-left
@@ -68,11 +67,130 @@ block content
             span.menu-price $3.75
           p.menu-desc Peanut butter glaze with raspberry jam filling
 
-      //- Donut Holes Callout Box
+      //- Donut holes callout box
       .callout-box
         .callout-header
           h3 Donut Holes
           span.menu-price Half Dozen $4.50 &nbsp;|&nbsp; Dozen $7.99
         p Glazed, Chocolate, or Cinnamon Sugar — Mix and match flavors!
+    //- Coffee section with SM / MD / LG table
+    section.menu-section(aria-labelledby='coffee-heading')
+      h2#coffee-heading.menu-category-title Coffee
+      p.section-sub Locally roasted beans &bull; Always fresh
+      .divider-line-left
+      .table-wrapper
+        table.coffee-table
+          thead
+            tr
+              th(scope='col') Drink
+              th(scope='col') SM
+              th(scope='col') MD
+              th(scope='col') LG
+          tbody
+            tr
+              td
+                span.drink-name Drip Coffee
+                span.drink-desc House blend or single origin
+              td $2.25
+              td $2.75
+              td $3.25
+            tr
+              td
+                span.drink-name Cold Brew
+                span.drink-desc Slow-steeped 18 hours, smooth and bold
+              td $3.50
+              td $4.00
+              td $4.50
+            tr
+              td
+                span.drink-name Espresso
+                span.drink-desc Double shot pulled to order
+              td $3.00
+              td &ndash;
+              td &ndash;
+            tr
+              td
+                span.drink-name Americano
+                span.drink-desc Espresso and hot water, classic and clean
+              td $3.25
+              td $3.75
+              td $4.25
+            tr
+              td
+                span.drink-name Latte
+                span.drink-desc Espresso with steamed milk, choice of milk
+              td $4.25
+              td $4.75
+              td $5.25
+            tr
+              td
+                span.drink-name Cappuccino
+                span.drink-desc Equal parts espresso, steamed milk, foam
+              td $4.25
+              td $4.75
+              td $5.25
+            tr
+              td
+                span.drink-name Mocha
+                span.drink-desc Espresso, chocolate, steamed milk, whipped cream
+              td $4.75
+              td $5.25
+              td $5.75
+            tr
+              td
+                span.drink-name Vanilla Chai Latte
+                span.drink-desc Spiced chai with vanilla and steamed milk
+              td $4.50
+              td $5.00
+              td $5.50
 
+      .callout-box
+        h3 Add-Ons
+        p Extra shot +$0.75 &nbsp;|&nbsp; Flavored syrup +$0.50 &nbsp;|&nbsp; Oat / Almond / Soy milk +$0.60
+        p Whipped cream +$0.50 &nbsp;|&nbsp; Cold foam +$0.75
 
+    //- Other drinks & breakfast bites two-column section
+    .menu-grid
+      section.menu-section(aria-labelledby='other-drinks-heading')
+        h2#other-drinks-heading.menu-category-title Other Drinks
+        .divider-line-left
+        ul.simple-menu-list
+          li
+            span Fresh Squeezed OJ
+            span.menu-price $3.50
+          li
+            span Hot Chocolate
+            span.menu-price $3.75
+          li
+            span Iced Tea (Sweet / Unsweet)
+            span.menu-price $2.50
+          li
+            span Lemonade
+            span.menu-price $2.75
+          li
+            span Milk (Whole, Chocolate, Strawberry)
+            span.menu-price $2.00
+          li
+            span Apple Cider (Seasonal)
+            span.menu-price $3.50
+
+      section.menu-section(aria-labelledby='breakfast-heading')
+        h2#breakfast-heading.menu-category-title Breakfast Bites
+        .divider-line-left
+        ul.simple-menu-list
+          li
+            span Egg &amp; Cheese Croissant
+            span.menu-price $5.50
+          li
+            span Bacon Breakfast Sandwich
+            span.menu-price $6.25
+          li
+            span Avocado Toast
+            span.menu-price $5.75
+          li
+            span Yogurt Parfait
+            span.menu-price $4.50
+
+    //- Catering Footer Note
+    .catering-banner
+      p Catering available! Call (555) 867-5309 or email catering@downtowndonuts.com
