@@ -1,0 +1,51 @@
+//- =========================================================
+//- ABOUT US PAGE TEMPLATE (views/about.pug)
+//- =========================================================
+extends layout
+
+block content
+  //- Top page header banner
+  section.page-banner
+    .container
+      h1 Our Story
+      p Family-owned and serving the downtown community since 1992
+
+  //- Main story section
+  section.about-section
+    .container.about-grid
+      article.about-story
+        h2.menu-category-title A Downtown Tradition Since 1992
+        .divider-line-left
+        p
+          | Downtown Donuts began over three decades ago with a simple family recipe, a small corner storefront on Main Street, and a passion for bringing neighbors together over warm donuts and fresh coffee.
+        p
+          | Every morning before sunrise, our bakers mix, roll, and glaze each batch by hand. Whether you stop in for a Classic Glazed on your morning commute or share a dozen donut holes with coworkers, we treat every guest like family.
+        p
+          | More than 30 years later, we remain proud to be an independent, family-owned shop rooted in the heart of downtown.
+
+      //- Brand values / highlights card
+      aside.about-highlights
+        h2.menu-category-title What We Stand For
+        .divider-line-left
+        ul.values-list
+          li
+            strong Handcrafted Every Morning
+            p Made fresh daily from scratch using time-tested family recipes.
+          li
+            strong Locally Roasted Coffee
+            p Beans roasted locally and brewed fresh all day, including 18-hour slow-steeped cold brew.
+          li
+            strong Community First
+            p Proudly serving downtown regulars, students, and families since 1992.
+
+  //- Visit & catering callout section
+  section.visit-section
+    .container
+      .callout-box.visit-box
+        div
+          h2 Stop By &amp; Say Hello
+          p 123 Main Street, Downtown &bull; (555) 867-5309
+          p Mon–Fri 6AM–6PM &nbsp;|&nbsp; Sat–Sun 7AM–4PM
+        .hero-actions
+          a.btn-dark(href='/menu') Browse the Menu
+          a.btn-primary(href='/comments') Leave a Comment
