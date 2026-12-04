@@ -64,7 +64,7 @@ block content
                 time.comment-date(datetime=item.created_at)= new Date(item.created_at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })
               p.comment-body= item.comment_text
 
-        //- Pagination controls (shown whenever there are >10 comments / >1 page)
+        //- Pagination Controls (shown whenever there are >10 comments / >1 page)
         if totalPages > 1
           nav.pagination(aria-label='Comments Pagination')
             if currentPage > 1
@@ -80,3 +80,6 @@ block content
               span.btn-page.disabled(aria-disabled='true') Next &rarr;
       else if !errorMessage
         p.empty-state No comments yet—be the first to leave one!
+
+      //- Client-side validation, character counter, double-click lock & offline error handling
+      script(src='/javascripts/comments.js')
