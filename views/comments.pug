@@ -1,0 +1,33 @@
+//- =========================================================
+//- CUSTOMER COMMENTS PAGE TEMPLATE (views/comments.pug) Displays comments fetched from MySQL with server timestamps
+//- =========================================================
+extends layout
+
+block content
+  section.page-banner
+    .container
+      h1 Customer Comments
+      p Share your favorite donut or coffee memory with Downtown Donuts
+
+  .container.comments-container
+    //- Friendly error alert if database query fails
+    if errorMessage
+      .alert-error(role='alert')
+        p= errorMessage
+
+    //- Comments List
+    section.comments-list-section(aria-labelledby='recent-comments-heading')
+      h2#recent-comments-heading.menu-category-title What Our Guests Are Saying
+      .divider-line-left
+
+      if comments && comments.length > 0
+        .comments-list
+          each item in comments
+            article.comment-card
+              .comment-header
+                h3.comment-author= item.author
+                //- Server-generated timestamp formatted cleanly
+                time.comment-date(datetime=item.created_at)= new Date(item.created_at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })
+              p.comment-body= item.comment_text
+      else if !errorMessage
+        p.empty-state No comments yet—be the first to leave one!

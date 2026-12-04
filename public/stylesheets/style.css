@@ -507,3 +507,60 @@ body {
   color: var(--dark-green);
   margin-bottom: 0.35rem;
 }
+
+/* =========================================================
+   CUSTOMER COMMENTS PAGE STYLES 
+   ========================================================= */
+
+.comments-container {
+  padding: 3rem 1.25rem;
+}
+
+.alert-error {
+  background-color: #FDECEA;
+  color: #611A15;
+  border-left: 4px solid #D93025;
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.comment-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E2E2;
+  border-left: 4px solid var(--dark-green);
+  padding: 1.25rem 1.5rem;
+  border-radius: 4px;
+}
+
+.comment-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.comment-author {
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: var(--dark-green);
+}
+
+.comment-date {
+  font-size: 0.82rem;
+  color: #555555;
+}
+
+.comment-body {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  overflow-wrap: break-word; /* Prevents long unbroken strings from breaking layout */
+}
