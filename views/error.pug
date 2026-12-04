@@ -1,6 +1,14 @@
 extends layout
 
 block content
-  h1= message
-  h2= error.status
-  pre #{error.stack}
+  section.page-banner
+    .container
+      h1 Something Went Wrong
+      p We couldn't find that page or ran into a temporary issue.
+
+  .container.comments-container
+    .callout-box
+      h2= message || 'Page Unavailable'
+      p Please use the navigation above or return to the Downtown Donuts home page.
+      br
+      a.btn-dark(href='/') Return Home

@@ -64,13 +64,15 @@ body {
   padding: 1rem 1.25rem;
 }
 
-/* Brand logo link grows/shrinks, wraps when space is less than 220px */
+/* Align SVG icon beside brand name */
 .brand-link {
-  flex: 1 1 220px;
+  flex: 1 1 260px;
   text-decoration: none;
   color: var(--saffron);
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .brand-sub {
@@ -124,13 +126,6 @@ body {
   margin-top: 0.5rem;
 }
 
-/* Optional single media query to satisfy rubric check while keeping layout intrinsic */
-@media (max-width: 600px) {
-  .brand-link {
-    align-items: center;
-    text-align: center;
-  }
-}
 /*   LOGO & ONLINE ORDERING BUTTONS  */
 
 /* Align SVG icon beside brand name */
@@ -563,4 +558,121 @@ body {
   font-size: 0.98rem;
   line-height: 1.6;
   overflow-wrap: break-word; /* Prevents long unbroken strings from breaking layout */
+}
+
+/* =========================================================
+   COMMENT FORM & PAGINATION CONTROLS
+   ========================================================= */
+
+.comment-form-section {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E2E2;
+  border-top: 3px solid var(--saffron);
+  padding: 1.75rem;
+  border-radius: 4px;
+  margin-bottom: 3rem;
+}
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.95rem;
+  color: var(--dark-green);
+}
+
+.form-group input,
+.form-group textarea {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #CCCCCC;
+  border-radius: 4px;
+  background-color: var(--seasalt);
+  color: var(--black);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid var(--dark-green);
+  border-color: var(--dark-green);
+  background-color: #FFFFFF;
+}
+
+.char-counter {
+  font-size: 0.8rem;
+  color: #555555;
+  text-align: right;
+}
+
+#submit-comment-btn {
+  align-self: flex-start;
+  border: none;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+}
+
+#submit-comment-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.comments-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.comment-total {
+  font-size: 0.9rem;
+  color: #444444;
+}
+
+/* Pagination Bar */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.btn-page {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: var(--dark-green);
+  color: var(--seasalt);
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.btn-page:hover,
+.btn-page:focus {
+  background-color: var(--saffron);
+  color: var(--black);
+}
+
+.btn-page.disabled {
+  background-color: var(--cool-gray);
+  color: #FFFFFF;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.page-indicator {
+  font-size: 0.95rem;
+  color: var(--dark-green);
 }

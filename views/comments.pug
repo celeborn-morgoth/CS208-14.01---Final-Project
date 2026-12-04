@@ -1,5 +1,6 @@
 //- =========================================================
-//- CUSTOMER COMMENTS PAGE TEMPLATE (views/comments.pug) Displays comments fetched from MySQL with server timestamps
+//- CUSTOMER COMMENTS PAGE TEMPLATE (views/comments.pug)
+//- Accessible form with <label>s, character limit, friendly error alert, and Page X of Y pagination controls
 //- =========================================================
 extends layout
 
@@ -10,15 +11,48 @@ block content
       p Share your favorite donut or coffee memory with Downtown Donuts
 
   .container.comments-container
-    //- Friendly error alert if database query fails
+    //- Friendly error alert banner (no raw stack traces)
     if errorMessage
       .alert-error(role='alert')
         p= errorMessage
 
-    //- Comments List
-    section.comments-list-section(aria-labelledby='recent-comments-heading')
-      h2#recent-comments-heading.menu-category-title What Our Guests Are Saying
+    //- Comment submission form section
+    section.comment-form-section(aria-labelledby='leave-comment-heading')
+      h2#leave-comment-heading.menu-category-title Leave a Comment
       .divider-line-left
+      form#comment-form.comment-form(action='/comments', method='POST', novalidate)
+        .form-group
+          label(for='author') Your Name
+          input#author(
+            type='text',
+            name='author',
+            maxlength='60',
+            required,
+            placeholder='e.g., Sarah M.',
+            value=formData ? formData.author : ''
+          )
+
+        .form-group
+          label(for='comment_text') Your Comment (max 500 characters)
+          textarea#comment_text(
+            name='comment_text',
+            rows='4',
+            maxlength='500',
+            required,
+            placeholder='Tell us what you loved about your visit...'
+          )= formData ? formData.comment_text : ''
+          small#char-count.char-counter 0 / 500 characters
+
+        button#submit-comment-btn.btn-dark(type='submit') Post Comment
+
+    //- Comments list & pagination section
+    section.comments-list-section(aria-labelledby='recent-comments-heading')
+      .comments-section-header
+        div
+          h2#recent-comments-heading.menu-category-title What Our Guests Are Saying
+          .divider-line-left
+        if totalComments > 0
+          p.comment-total Showing #{comments.length} of #{totalComments} comments
 
       if comments && comments.length > 0
         .comments-list
@@ -29,5 +63,20 @@ block content
                 //- Server-generated timestamp formatted cleanly
                 time.comment-date(datetime=item.created_at)= new Date(item.created_at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })
               p.comment-body= item.comment_text
+
+        //- Pagination controls (shown whenever there are >10 comments / >1 page)
+        if totalPages > 1
+          nav.pagination(aria-label='Comments Pagination')
+            if currentPage > 1
+              a.btn-page(href=`/comments?page=${currentPage - 1}`) &larr; Previous
+            else
+              span.btn-page.disabled(aria-disabled='true') &larr; Previous
+
+            span.page-indicator Page #{currentPage} of #{totalPages}
+
+            if currentPage < totalPages
+              a.btn-page(href=`/comments?page=${currentPage + 1}`) Next &rarr;
+            else
+              span.btn-page.disabled(aria-disabled='true') Next &rarr;
       else if !errorMessage
         p.empty-state No comments yet—be the first to leave one!
