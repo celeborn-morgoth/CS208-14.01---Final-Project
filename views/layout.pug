@@ -13,8 +13,14 @@ html(lang='en')
     
     //-  Project stylesheet
     link(rel='stylesheet', href='/stylesheets/style.css')
-
   body
+      body
+    //- Keyboard accessibility: allows Tab users to jump straight past navigation
+    a.skip-link(href='#main-content') Skip to main content
+
+    //- Global site header with brand SVG logo & main navigation
+    header.site-header
+
     //- Global site header with brand SVG logo & main navigation
     header.site-header
       .container.header-inner
@@ -43,9 +49,10 @@ html(lang='en')
             li: a(href='/about') About Us
             li: a(href='/comments') Comments
 
-    //- Dynamic page content injected here by child views (index, menu, about, comments)
-    main#main-content
+        //- Dynamic page content injected here by child views (index, menu, about, comments)
+    main#main-content(tabindex='-1')
       block content
+
 
     //- Global site footer with hours, contact info & online ordering links
     footer.site-footer

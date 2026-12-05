@@ -676,3 +676,44 @@ body {
   font-size: 0.95rem;
   color: var(--dark-green);
 }
+
+/* =========================================================
+   ACCESSIBILITY & KEYBOARD FOCUS STYLES
+   ========================================================= */
+
+/* Hidden off-screen until focused via Tab key */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background-color: var(--saffron);
+  color: var(--black);
+  padding: 0.65rem 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  z-index: 1000;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--black);
+}
+
+/* Clear, high-contrast keyboard focus rings across all interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+/* Keep dark-green focus ring on light Seasalt/White backgrounds for strong contrast */
+main a:focus-visible,
+main button:focus-visible,
+main input:focus-visible,
+main textarea:focus-visible {
+  outline: 3px solid var(--dark-green);
+  outline-offset: 2px;
+}

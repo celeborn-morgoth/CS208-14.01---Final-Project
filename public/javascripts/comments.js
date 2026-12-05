@@ -127,5 +127,17 @@ document.addEventListener('DOMContentLoaded', function() {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Post Comment';
     }
+  })
+    /* 3. Keyboard Accessibility: press Escape to dismiss error alert or blur active input */
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      const alertBox = document.querySelector('.alert-error');
+      if (alertBox) {
+        alertBox.remove();
+      } else if (document.activeElement && form.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+    }
   });
+
 });
