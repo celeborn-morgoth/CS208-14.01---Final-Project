@@ -100,12 +100,12 @@ The Customer Comments feature (`/comments`) handles all required error states an
 
  CS208 Full-Stack Starter Repository (`shanep/CS208-full-stack`): Course starter code providing the Express generator structure, `app.js` configuration, and `setup_scripts/` MySQL initialization pattern.
  
- Google Fonts (`Italianno` & `Montserrat`): [https://www.google.com]— Used to load the brand typefaces specified in the Downtown Donuts Style Guide.
+ Google Fonts (`Italianno` & `Montserrat`):** [https://google.com](https://google.com) — Used to load the brand typefaces specified in the Downtown Donuts Style Guide.
 
- W3C SVG Specification: [https://www.w3.org] — Referenced for inline `<svg>` path arcs (`A`), line elements, and accessible `<title>` / `aria-labelledby` attributes.
+ W3C SVG Specification: [https://w3.org](https://w3.org) — Referenced for inline `<svg>` path arcs (`A`), line elements, and accessible `<title>` / `aria-labelledby` attributes.
 
- Express.js & Pug Documentation: [https://www.expressjs.com] and [https://www.pugjs.org] — Referenced for routing, `express.urlencoded()` body parsing, and template inheritance (`extends` / `block`).
+ Express.js & Pug Documentation: [https://expressjs.com](https://expressjs.com) and [https://pugjs.org](https://pugjs.org) — Referenced for routing, `express.urlencoded()` body parsing, and template inheritance (`extends` / `block`).
  
- MySQL / `mysql2` Parameterized Queries Documentation: [https://www.mysql.com] — Referenced for `LIMIT`/`OFFSET` pagination, `TIMESTAMP DEFAULT CURRENT_TIMESTAMP`, and `?` placeholder escaping against SQL injection.
+ MySQL / `mysql2` Parameterized Queries Documentation: [https://mysql.com](https://mysql.com) — Referenced for `LIMIT`/`OFFSET` pagination, `TIMESTAMP DEFAULT CURRENT_TIMESTAMP`, and `?` placeholder escaping against SQL injection.
  
- MDN Web Docs (CSS Grid, Flexbox, Fetch API & Accessibility): [https://www.mozilla.org] — Referenced for intrinsic `auto-fit`/`minmax()` grid layouts, `URLSearchParams` with `fetch()`, `DOMParser`, and ARIA / `:focus-visible` keyboard navigation patterns.
+ MDN Web Docs (CSS Grid, Flexbox, Fetch API & Accessibility): [https://mozilla.org](https://mozilla.org) — Referenced for intrinsic `auto-fit`/`minmax()` grid layouts, `URLSearchParams` with `fetch()`, `DOMParser`, and ARIA / `:focus-visible` keyboard navigation patterns.
