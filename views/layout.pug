@@ -7,26 +7,23 @@ html(lang='en')
     title= title ? `${title} | Downtown Donuts` : 'Downtown Donuts'
     
     //- Google Fonts required by Brand Guidelines (Italianno & Montserrat)
-    link(rel='preconnect', href='https://fonts.googleapis.com')
-    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
-    link(href='https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:ital,wght@0,400;1,400&display=swap', rel='stylesheet')
+    link(rel='preconnect', href='https://googleapis.com')
+    link(rel='preconnect', href='https://gstatic.com', crossorigin)
+    link(href='https://googleapis.com', rel='stylesheet')
     
-    //-  Project stylesheet
+    //- Project stylesheet
     link(rel='stylesheet', href='/stylesheets/style.css')
+
   body
-      body
     //- Keyboard accessibility: allows Tab users to jump straight past navigation
     a.skip-link(href='#main-content') Skip to main content
-
-    //- Global site header with brand SVG logo & main navigation
-    header.site-header
 
     //- Global site header with brand SVG logo & main navigation
     header.site-header
       .container.header-inner
         a.brand-link(href='/', aria-label='Downtown Donuts Home')
           //- Custom half-donut SVG logo (Saffron #F7C64A on Dark Green #10291D)
-          svg.brand-logo(width='64', height='36', viewBox='0 0 120 65', fill='none', xmlns='http://www.w3.org/2000/svg', role='img', aria-labelledby='logoTitle')
+          svg.brand-logo(width='64', height='36', viewBox='0 0 120 65', fill='none', xmlns='http://w3.org', role='img', aria-labelledby='logoTitle')
             title#logoTitle Downtown Donuts Logo
             //- Outer and inner donut arcs
             path(d='M10 60 A50 50 0 0 1 110 60', stroke='#F7C64A', stroke-width='4', stroke-linecap='round')
@@ -49,10 +46,9 @@ html(lang='en')
             li: a(href='/about') About Us
             li: a(href='/comments') Comments
 
-        //- Dynamic page content injected here by child views (index, menu, about, comments)
+    //- Dynamic page content injected here by child views (index, menu, about, comments)
     main#main-content(tabindex='-1')
       block content
-
 
     //- Global site footer with hours, contact info & online ordering links
     footer.site-footer
@@ -65,7 +61,6 @@ html(lang='en')
         div
           h3 Order Online
           ul.order-links
-            li: a.btn-order(href='https://ubereats.com', target='_blank', rel='noopener noreferrer') UberEats
-            li: a.btn-order(href='https://doordash.com', target='_blank', rel='noopener noreferrer') DoorDash
-            li: a.btn-order(href='https://grubhub.com', target='_blank', rel='noopener noreferrer') GrubHub
-
+            li: a.btn-order(href='https://www.ubereats.com', target='_blank', rel='noopener noreferrer') UberEats
+            li: a.btn-order(href='https://www.doordash.com', target='_blank', rel='noopener noreferrer') DoorDash
+            li: a.btn-order(href='https://www.grubhub.com', target='_blank', rel='noopener noreferrer') GrubHub

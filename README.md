@@ -30,11 +30,11 @@ Follow these steps to run the project:
 
    bash setup_scripts/install_db.sh
 
-4. Start the Express server:
+5. Start the Express server:
    
    npm start
 
-5. Open in your browser:
+6. Open in your browser:
 
    Click on the popup to open in browser or the port it is running on in the ports tab for the terminal.
 
@@ -51,7 +51,7 @@ Follow these steps to run the project:
     Standard form submissions can either cause duplicate entries when a user refreshes the page or break completely if the server goes offline. Combining client-side `fetch()` interception (for instant double click locking and offline error alerts) with a serverm side `res.redirect('/comments?page=1')` ensures new comments appear immediately at the top of Page 1 without risking duplicate submissions on browser refresh.
 
 4. Strict Brand Palette & Typography Hierarchy:
-    Per the Downtown Donuts Style Guide, **Dark Green (`#10291D`)** anchors the header, hero banner, page headers, and footer, accented by **Saffron (`#F7C64A`)** dividing lines and borders. **Seasalt (`#F7F7F7`)** with **Black (`#000000`)** text provides high-contrast readability across content sections, avoiding black backgrounds entirely. **Italianno Regular** is reserved strictly for the *Downtown Donuts* company title, while **Montserrat Regular** is used across all headings, menus, forms, and body copy.
+    Per the Downtown Donuts Style Guide, Dark Green (`#10291D`) anchors the header, hero banner, page headers, and footer, accented by Saffron (`#F7C64A`) dividing lines and borders. Seasalt (`#F7F7F7`) with Black (`#000000`) text provides high-contrast readability across content sections, avoiding black backgrounds entirely. **Italianno Regular** is reserved strictly for the *Downtown Donuts* company title, while Montserrat Regular is used across all headings, menus, forms, and body copy.
 
 5. Scannable Menu Architecture & Persistent Online Ordering:
     Rather than simply embedding a static PDF that is difficult to read on mobile phones, I structured the `/menu` page into semantic HTML cards and a sized Coffee pricing table (`SM` / `MD` / `LG`) alongside global footer buttons for **UberEats**, **DoorDash**, and **GrubHub** so customers can order from any page.
@@ -86,12 +86,13 @@ The Customer Comments feature (`/comments`) handles all required error states an
 3. Pug Template Inheritance & URL Formatting Pitfalls:
     What happened: Early in development, placing the base `doctype html` wrapper inside `views/index.pug` instead of `views/layout.pug` caused duplicate markup when child templates used `extends layout`, and mistyped URLs (`googleapis.com` and `w3.org`) prevented Google Fonts and the inline SVG logo from rendering.
     
-    What didn't work & how it was solved: I consolidated the shared HTML shell, `<head>` metadata, navigation, and footer strictly inside `views/layout.pug`, verified full `https://www.googleapis.com` and `http://www.w3.org` strings, and kept child templates (`index.pug`, `menu.pug`, `about.pug`, `comments.pug`) focused solely on `block content`.
+    What didn't work & how it was solved: I consolidated the shared HTML shell, `<head>` metadata, navigation, and footer strictly inside `views/layout.pug`, verified full `https://www.googleapis.com` and `http://www.
+    w3.org` strings, and kept child templates (`index.pug`, `menu.pug`, `about.pug`, `comments.pug`) focused solely on `block content`.
 
 4. Resolving Conflicting CSS Specificity & Preventing Layout Overflow:
     What happened: While adding the SVG logo beside the brand text, an earlier `.brand-link` rule (`flex-direction: column`) conflicted with the updated horizontal logo layout (`flex-direction: row`), and testing long unbroken comment strings risked stretching comment cards horizontally on mobile screens.
    
-    What didn't work & how it was solved:** Auditing `public/stylesheets/style.css` to remove duplicate selectors fixed the header alignment, and adding `overflow-wrap: break-word` to `.comment-body` ensured long strings wrap cleanly inside card boundaries.
+    What didn't work & how it was solved: Auditing `public/stylesheets/style.css` to remove duplicate selectors fixed the header alignment, and adding `overflow-wrap: break-word` to `.comment-body` ensured long strings wrap cleanly inside card boundaries.
 
 ## Citations
 
@@ -99,12 +100,12 @@ The Customer Comments feature (`/comments`) handles all required error states an
 
  CS208 Full-Stack Starter Repository (`shanep/CS208-full-stack`): Course starter code providing the Express generator structure, `app.js` configuration, and `setup_scripts/` MySQL initialization pattern.
  
- Google Fonts (`Italianno` & `Montserrat`):** [https://google.com](https://google.com) — Used to load the brand typefaces specified in the Downtown Donuts Style Guide.
+ Google Fonts (`Italianno` & `Montserrat`): [https://www.google.com]— Used to load the brand typefaces specified in the Downtown Donuts Style Guide.
 
- W3C SVG Specification: [https://w3.org](https://w3.org) — Referenced for inline `<svg>` path arcs (`A`), line elements, and accessible `<title>` / `aria-labelledby` attributes.
+ W3C SVG Specification: [https://www.w3.org] — Referenced for inline `<svg>` path arcs (`A`), line elements, and accessible `<title>` / `aria-labelledby` attributes.
 
- Express.js & Pug Documentation: [https://expressjs.com](https://expressjs.com) and [https://pugjs.org](https://pugjs.org) — Referenced for routing, `express.urlencoded()` body parsing, and template inheritance (`extends` / `block`).
+ Express.js & Pug Documentation: [https://www.expressjs.com] and [https://www.pugjs.org] — Referenced for routing, `express.urlencoded()` body parsing, and template inheritance (`extends` / `block`).
  
- MySQL / `mysql2` Parameterized Queries Documentation: [https://mysql.com](https://mysql.com) — Referenced for `LIMIT`/`OFFSET` pagination, `TIMESTAMP DEFAULT CURRENT_TIMESTAMP`, and `?` placeholder escaping against SQL injection.
+ MySQL / `mysql2` Parameterized Queries Documentation: [https://www.mysql.com] — Referenced for `LIMIT`/`OFFSET` pagination, `TIMESTAMP DEFAULT CURRENT_TIMESTAMP`, and `?` placeholder escaping against SQL injection.
  
- MDN Web Docs (CSS Grid, Flexbox, Fetch API & Accessibility): [https://mozilla.org](https://mozilla.org) — Referenced for intrinsic `auto-fit`/`minmax()` grid layouts, `URLSearchParams` with `fetch()`, `DOMParser`, and ARIA / `:focus-visible` keyboard navigation patterns.
+ MDN Web Docs (CSS Grid, Flexbox, Fetch API & Accessibility): [https://www.mozilla.org] — Referenced for intrinsic `auto-fit`/`minmax()` grid layouts, `URLSearchParams` with `fetch()`, `DOMParser`, and ARIA / `:focus-visible` keyboard navigation patterns.

@@ -64,16 +64,6 @@ body {
   padding: 1rem 1.25rem;
 }
 
-/* Align SVG icon beside brand name */
-.brand-link {
-  flex: 1 1 260px;
-  text-decoration: none;
-  color: var(--saffron);
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 0.75rem;
-}
 
 .brand-sub {
   font-size: 0.75rem;
